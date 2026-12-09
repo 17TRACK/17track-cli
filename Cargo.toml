@@ -1,0 +1,23 @@
+[package]
+name = "api17track-cli"
+version = "2.4.0"
+edition = "2021"
+description = "Official 17TRACK command-line interface for Tracking API v2.4 and Air Cargo API 2.0"
+license = "MIT"
+homepage = "https://www.17track.net"
+documentation = "https://api.17track.net/en/doc"
+repository = "https://github.com/17TRACK/17track-cli"
+readme = "README.md"
+keywords = ["17track", "cli", "tracking", "logistics", "shipment"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+clap = { version = "4", features = ["string"] }
+percent-encoding = "2"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[[bin]]
+name = "17track"
+path = "src/main.rs"

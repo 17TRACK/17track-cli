@@ -1,0 +1,9 @@
+mod custom;
+mod gen;
+
+#[tokio::main]
+async fn main() -> std::process::ExitCode {
+    let mut commands = gen::runtime::CustomCommands::new();
+    custom::register(&mut commands);
+    gen::cli::run(custom::overrides(), commands).await
+}
